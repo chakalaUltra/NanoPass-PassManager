@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NanoPass"
+version = "1.0.0"
+id = "artifacts/nanopass"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21650
+
+[services.development]
+run = "pnpm --filter @workspace/nanopass run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nanopass", "run", "build" ]
+publicDir = "artifacts/nanopass/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21650"
+BASE_PATH = "/"
